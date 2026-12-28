@@ -1,0 +1,44 @@
+
+   -- AGGREGATIONS
+
+SELECT 
+ SUM(job_postings_fact.salary_year_avg) AS JOB_SUM,
+ COUNT(*) AS JOB_COUNT
+FROM 
+job_postings_fact ; 
+
+SELECT 
+ COUNT(DISTINCT job_postings_fact.job_title_short) AS JOB_title,
+ job_postings_fact.job_title_short
+FROM 
+ job_postings_fact
+Group by 
+ job_postings_fact.job_title_short;
+
+
+SELECT 
+ job_postings_fact.job_title_short AS Job_Title,
+ AVG(job_postings_fact.salary_year_avg) AS JOB_AVERAGE,
+ MIN(job_postings_fact.salary_year_avg) AS JOB_MIN,
+ MAX(job_postings_fact.salary_year_avg) AS JOB_MAX
+FROM job_postings_fact
+GROUP BY 
+ job_postings_fact.job_title_short
+ORDER BY 
+JOB_AVERAGE DESC ;  
+
+
+SELECT 
+ job_postings_fact.job_title_short,
+ COUNT(job_postings_fact.job_title_short) AS JOB_TITLE,
+ AVG(job_postings_fact.salary_year_avg) AS JOB_AVERAGE
+FROM 
+job_postings_fact
+GROUP by 
+job_postings_fact.job_title_short
+HAVING 
+COUNT(job_postings_fact.job_title_short) > 100 
+ORDER BY JOB_TITLE DESC
+
+
+

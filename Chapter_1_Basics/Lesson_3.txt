@@ -1,0 +1,58 @@
+
+  -- LIKE NOTION
+SELECT
+ job_postings_fact.job_title_short ,
+ job_postings_fact.job_title,
+ job_postings_fact.job_location ,
+ job_postings_fact.job_via  ,
+ job_postings_fact.salary_year_avg 
+from
+ job_postings_fact
+WHERE 
+ job_postings_fact.job_title LIKE '%Business_Analyst%' ;
+
+
+Select 
+ company_dim.name
+FROM
+company_dim
+where company_dim.name like	'%TECH%';
+
+
+SELECT
+ job_postings_fact.job_title_short,
+ job_postings_fact.job_title,
+ job_postings_fact.job_location,
+ job_postings_fact.job_via,
+ job_postings_fact.salary_year_avg
+from
+ job_postings_fact
+where job_postings_fact.job_title LIKE '%Engineer%';
+
+
+    -- AS NOTION
+SELECT
+ JOBS.job_title_short AS JOB_TITLE, 
+ JOBS.job_title,
+ jobS.job_location AS LOCATION,
+ jobS.job_via AS VIA,
+ jobS.salary_year_avg AS SALARY_AVG
+from
+ job_postings_fact AS JOBS;
+
+
+ -- NOT LIKE 
+SELECT
+ JOBS.job_title_short AS JOB_TITLE, 
+ JOBS.job_title,
+ jobS.job_location AS LOCATION,
+ jobS.job_via AS VIA,
+ jobS.salary_year_avg AS SALARY_AVG
+from
+ job_postings_fact AS JOBS
+where 
+JOBS.job_title   NOT LIKE '%senior%' 
+AND (
+ jobs.job_title Like '%Business%' or jobs.job_title Like '%Data%' ) 
+AND 
+ JOBS.job_title_short like '%Analyst%' 

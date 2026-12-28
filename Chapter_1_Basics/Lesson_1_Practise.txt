@@ -1,0 +1,38 @@
+select DISTINCT
+ job_postings_fact.job_location 
+from 
+ job_postings_fact
+WHERE 
+job_postings_fact.job_title_short = 'Data Analyst'
+order by 
+job_postings_fact.job_location ASC;
+
+
+SELECT
+ job_postings_fact.job_title_short,
+ -- job_postings_fact.job_id,
+ job_postings_fact.job_location
+ -- job_postings_fact.job_via
+from
+ job_postings_fact
+WHERE
+ job_postings_fact.job_title_short = 'Data Analyst'
+ORDER by 
+job_postings_fact.job_location;
+
+
+SELECT
+ job_postings_fact.job_title_short,
+ job_postings_fact.job_location,
+ job_postings_fact.job_via,
+ job_postings_fact.salary_year_avg
+from 
+ job_postings_fact
+where 
+ job_postings_fact.job_title_short = 'Data Engineer'
+
+
+
+
+
+

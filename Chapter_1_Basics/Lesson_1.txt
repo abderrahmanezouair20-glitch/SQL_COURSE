@@ -1,0 +1,37 @@
+ SELECT 
+   job_postings_fact.job_title_short, 
+   job_postings_fact.job_location
+ FROM job_postings_fact
+ LIMIT 5 ;
+
+SELECT DISTINCT
+  job_postings_fact.salary_year_avg
+FROM job_postings_fact ;
+
+
+
+SELECT 
+      job_postings_fact.job_title_short,
+   -- job_postings_fact.job_location,
+      salary_year_avg
+from 
+ job_postings_fact
+where salary_year_avg > 90000 and job_postings_fact.job_title_short = 'Data Scientist';
+/*
+this is just a comments to show how we can a comment with a multiple lines 
+that is why 
+that is why 
+*/
+    -- DESC AND ASC
+SELECT
+   job_postings_fact.job_title_short, 
+   job_postings_fact.job_location,
+   job_postings_fact.salary_year_avg
+ FROM 
+   job_postings_fact
+ WHERE 
+   job_title_short = 'Data Analyst'
+ORDER BY 
+   job_postings_fact.salary_year_avg DESC -- DESC MEANS HIGHIST TO LOWEST AND ASC IS LOWEST TO HIGHEST 
+
+

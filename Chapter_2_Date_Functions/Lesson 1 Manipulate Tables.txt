@@ -1,0 +1,92 @@
+     *CREAT TABLE* 
+CREATE table Job_Applied(
+    job_id INT,
+    application_sent_date DATE,
+    custom_resum BOOLEAN,
+    resum_file_name VARCHAR(255),
+    cover_letter_sent BOOLEAN,
+    cover_letter_file_name VARCHAR(255),
+    status VARCHAR(50)
+);
+
+
+    *Insert Into*
+
+
+INSERT INTO job_applied
+(
+    job_id,
+    application_sent_date,
+    custom_resum,
+    resum_file_name,
+    cover_letter_sent,
+    status
+)
+VALUES
+(1, '2024-02-01', true, 'resume_01.pdf', true, 'submitted'),
+(2, '2024-02-05', true, 'resume_02.pdf', true, 'submitted'),
+(3, '2024-02-10', false, 'resume_03.pdf', true, 'pending'),
+(4, '2024-02-15', true, 'resume_04.pdf', false, 'rejected'),
+(5, '2024-02-20', true, 'resume_05.pdf', true, 'interview'),
+(6, '2024-02-25', false, 'resume_06.pdf', false, 'submitted'),
+(7, '2024-03-01', true, 'resume_07.pdf', true, 'accepted'),
+(8, '2024-03-05', true, 'resume_08.pdf', true, 'pending'),
+(9, '2024-03-10', false, 'resume_09.pdf', true, 'rejected'),
+(10, '2024-03-15', true, 'resume_10.pdf', true, 'interview');
+
+
+     **Alter table**
+
+ALTER TABLE job_applied
+add contact varchar(50)
+           **
+ALTER TABLE job_applied
+RENAME COLUMN CONTACT to contact_name; 
+           **
+ALTER TABLE job_applied
+ALTER COLUMN contact_name TYPE TEXT; 
+	   **
+ALTER TABLE job_applied
+DROP COLUMN contact_name;
+
+    ** UPDATE**
+UPDATE job_applied
+SET contact = 'Erlic Bockman'
+WHERE job_id = 1;
+
+UPDATE job_applied
+SET contact = 'John Smith'
+WHERE job_id = 2;
+
+UPDATE job_applied
+SET contact = 'Sarah Johnson'
+WHERE job_id = 3;
+
+UPDATE job_applied
+SET contact = 'Michael Brown'
+WHERE job_id = 4;
+
+UPDATE job_applied
+SET contact = 'David Wilson'
+WHERE job_id = 5;
+
+UPDATE job_applied
+SET contact = 'Emily Davis'
+WHERE job_id = 6;
+
+UPDATE job_applied
+SET contact = 'James Miller'
+WHERE job_id = 7;
+
+UPDATE job_applied
+SET contact = 'Sophia Taylor'
+WHERE job_id = 8;
+
+UPDATE job_applied
+SET contact = 'Daniel Anderson'
+WHERE job_id = 9;
+
+UPDATE job_applied
+SET contact = 'Olivia Thomas'
+WHERE job_id = 10;
+

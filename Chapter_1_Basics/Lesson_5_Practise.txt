@@ -1,0 +1,107 @@
+     -- Practises
+
+    -- practise 1 
+
+/*
+Retrieve information about Data Scientist job postings.
+
+For each job posting, display:
+1. Job ID
+2. Job title (job_title_short)
+3. Company ID
+4. Company name
+
+Use the following tables:
+- job_postings_fact
+- company_dim
+
+Requirements:
+- Join the two tables using company_id.
+- Include only job postings whose job title mentions "Data Scientist".
+*/
+
+SELECT 
+ job_postings_fact.job_id,
+ job_postings_fact.job_title_short,
+ company_dim.company_id,
+ company_dim.name
+from 
+ job_postings_fact
+left join company_dim
+ on job_postings_fact.company_id = company_dim.company_id
+where job_postings_fact.job_title_short = 'Data Scientist' ; 
+
+
+   -- Practise 2 
+
+/*
+Retrieve all job postings that satisfy the following conditions:
+
+1. Job location must be 'New York, NY'.
+2. The job must offer health insurance.
+3. Display the job ID, job title, location,
+   health insurance status, and associated skills.
+
+Use the following tables:
+- job_postings_fact
+- skills_job_dim
+- skills_dim
+
+Requirements:
+- Connect the three tables using their IDs.
+- Use LEFT JOIN.
+- Include jobs even if they have no associated skills.
+*/
+select 
+ job_postings_fact.job_id,
+ job_postings_fact.job_title_short,
+ job_postings_fact.job_location,
+ job_postings_fact.job_health_insurance,
+ skills_job_dim.job_id,
+ skills_dim.skills
+FROM 
+job_postings_fact
+LEFT JOIN skills_job_dim
+ ON job_postings_fact.job_id = skills_job_dim.job_id
+LEFT JOIN skills_dim
+ ON skills_job_dim.skill_id = skills_dim.skill_id
+WHERE job_postings_fact.job_location = 'New York, NY'
+ AND job_postings_fact.job_health_insurance is true ;
+
+
+   -- Practise 3 
+/*
+For each skill, calculate:
+
+1. The number of job postings requiring that skill.
+2. The average yearly salary associated with that skill.
+
+Use the following tables:
+- skills_dim
+- skills_job_dim
+- job_postings_fact
+
+Requirements:
+- Start from skills_dim.
+- Use LEFT JOIN to connect the three tables.
+- Group the results by skill.
+- Sort the results by average yearly salary
+  from highest to lowest.
+- Include skills even if they have no associated job postings.
+*/
+SELECT 
+  skills_dim.skills,
+  count(DISTINCT(job_postings_fact.job_id)) AS JOB_COUNT,
+  AVG(job_postings_fact.salary_year_avg) AS SALARY_AVG
+FROM skills_dim
+LEFT JOIN skills_job_dim
+ON skills_dim.skill_id = skills_job_dim.skill_id
+left join job_postings_fact 
+on skills_job_dim.job_id = job_postings_fact.job_id
+group by 
+skills_dim.skills
+order by 
+SALARY_AVG desc
+  
+
+ 

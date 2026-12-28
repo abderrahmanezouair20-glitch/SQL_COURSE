@@ -1,0 +1,28 @@
+select 
+    COUNT(job_id) AS Number_jobs,
+    CASE 
+        WHEN job_location = 'Anywhere' THEN 'REMOTE'
+        WHEN job_location = 'New York, NY' THEN 'Local' 
+        ELSE 'ONSITE'
+    END AS Location_Category
+FROM job_postings_fact
+where 
+    job_title_short = 'Data Analyst'
+GROUP BY 
+    Location_Category
+ORDER BY Number_jobs 
+
+                    ****
+SELECT
+    salary_year_avg AS SALARY,
+    CASE 
+        WHEN salary_year_avg > 250000 THEN 'High Salary'
+        WHEN salary_year_avg < 100000 THEN 'Low Salary'
+        ELSE 'Middle Salary'
+    END AS salary_category
+
+FROM job_postings_fact
+
+WHERE job_title_short = 'Data Analyst'
+
+ORDER BY salary_year_avg ASC;

@@ -1,0 +1,44 @@
+      
+      **TYPE CASTING** 
+  
+SELECT
+ '2023-01-01':: DATE ,
+ '113' :: INTEGER , 
+ 'true' :: BOOLEAN , 
+ '3.4' :: REAL;
+ 
+   	** Select and Convert to a date **
+SELECT 
+ job_title_short AS title,
+ Job_Location AS location,
+ job_posted_date::date AS date
+from job_postings_fact
+
+	 ** AT TIME ZONE ** 
+SELECT 
+ job_title_short AS title,
+ Job_Location AS location,
+ job_posted_date AT TIME ZONE 'UTC' AT TIME ZONE 'EST' AS date
+From job_postings_fact
+LIMIT 5;
+
+		** Extratct **
+SELECT 
+ job_title_short AS title,
+ Job_Location AS location,
+ job_posted_date AT TIME ZONE 'UTC' AT TIME ZONE 'EST' AS date,
+ EXTRACT(MONTH FROM job_posted_date) AS date_month,
+ EXTRACT(YEAR From job_posted_date) AS Year 
+ From job_postings_fact
+LIMIT 5;
+
+         ** Practise Code **
+SELECT 
+ count(job_id) AS job_posted,
+ EXTRACT(MONTH FROM job_posted_date) AS month_date
+FROM job_postings_fact 
+WHERE job_title_short = 'Data Analyst'
+group BY month_date
+ORDER BY job_posted DESC
+
+

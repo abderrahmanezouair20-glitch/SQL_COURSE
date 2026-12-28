@@ -1,0 +1,65 @@
+
+    -- WHERE NOT NOTION
+SELECT
+ job_postings_fact.job_title_short,
+ job_postings_fact.job_id,
+ job_postings_fact.job_location,
+ job_postings_fact.job_via,
+ job_postings_fact.salary_year_avg
+from
+ job_postings_fact
+where not 
+ job_postings_fact.job_via = 'Ai-jobs.net';
+
+    -- OR NOTION
+SELECT
+ job_postings_fact.job_title_short,
+ job_postings_fact.job_id,
+ job_postings_fact.job_via,
+ job_postings_fact.salary_year_avg
+from
+ job_postings_fact
+where 
+ job_postings_fact.job_title_short = 'Data Analyst'
+ OR job_postings_fact.salary_year_avg > 50000 
+order by 
+ job_postings_fact.salary_year_avg;
+
+    -- AND NOTION
+SELECT
+ job_postings_fact.job_title_short,
+ job_postings_fact.job_id,
+ job_postings_fact.job_via,
+ job_postings_fact.salary_year_avg
+from
+ job_postings_fact
+where 
+ job_postings_fact.job_title_short = 'Data Analyst'
+ AND job_postings_fact.salary_year_avg > 50000 
+order by 
+ job_postings_fact.salary_year_avg;
+
+      -- BETWEEN NOTION
+SELECT
+ job_postings_fact.job_title_short,
+ job_postings_fact.job_id,
+ job_postings_fact.job_via,
+ job_postings_fact.salary_year_avg
+from
+ job_postings_fact
+where 
+ job_postings_fact.job_title_short = 'Data Analyst'
+ AND job_postings_fact.salary_year_avg BETWEEN 100000 AND 200000
+order by 
+ job_postings_fact.salary_year_avg;
+
+  -- IN CONCEPT 
+SELECT
+ job_postings_fact.job_title_short,
+ job_postings_fact.job_id,
+ job_postings_fact.job_via,
+ job_postings_fact.salary_year_avg
+from
+ job_postings_fact
+where 
+ job_postings_fact.job_title_short in ('Data Analyst' , 'Data Engineer' , 'Data Scientist' ) 

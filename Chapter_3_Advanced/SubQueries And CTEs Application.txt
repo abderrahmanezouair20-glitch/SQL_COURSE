@@ -1,0 +1,51 @@
+with high_skills as (
+    select count(skills_job_dim.skill_id) as skill_count,
+    skills
+    from skills_job_dim
+    inner join skills_dim on skills_job_dim.skill_id = skills_dim.skill_id
+    group by skills 
+)
+
+select *
+from high_skills 
+order by skill_count desc 
+LIMIT 5 ;
+
+
+with high_company as (
+ SELECT  company_id,
+    count(job_id) as job_count,
+    case
+       when count(job_id) < 100 then 'small'
+       when count(job_id) between 100 and 700 then 'medium'
+      when count(job_id) > 700 then 'large' 
+    end as company_category
+    from job_postings_fact
+    GROUP BY company_id )
+
+SELECT name,
+job_count,
+company_category
+from company_dim
+inner join high_company on company_dim.company_id = high_company.company_id
+order by job_count DESC
+
+    
+	*************
+with remote_job_skills as (
+SELECT
+count(skills_job_dim.skill_id) as skill_count,
+skill_id
+from skills_job_dim
+inner JOIN job_postings_fact on skills_job_dim.job_id = job_postings_fact.job_id
+WHERE job_work_from_home = TRUE
+GROUP BY skill_id
+)
+
+SELECT skills,
+skill_count,
+remote_job_skills.skill_id
+from remote_job_skills
+INNER JOIN skills_dim on remote_job_skills.skill_id = skills_dim.skill_id
+ORDER BY skill_count desc 
+LIMIT 5
